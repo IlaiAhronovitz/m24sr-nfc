@@ -1,9 +1,18 @@
 # m24sr-nfc
 
+[![ci](https://github.com/IlaiAhronovitz/m24sr-nfc/actions/workflows/ci.yml/badge.svg)](https://github.com/IlaiAhronovitz/m24sr-nfc/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+![MISRA C:2012 gate](https://img.shields.io/badge/MISRA%20C%3A2012-gate%20in%20CI-informational.svg)
+
 An NFC Forum Type 4 Tag stack in bare-metal C for ST's dynamic NFC tag, the
 M24SR, driven over I2C from an STM32F103. It is register level, with no HAL
 and no vendor library. The protocol layers are tested on the host against a
 mock tag.
+
+![The stack's layers, the tag and the phone](docs/img/layers.svg)
+
+**Verified on the board (2026-11-20):** the firmware wrote a URI record, read it back byte for byte, and a phone
+tapped on the antenna opened the link.
 
 ## Layers
 
@@ -95,3 +104,7 @@ compliance record and the deviations are in `docs/MISRA-COMPLIANCE.md`.
    to see a phone's write without polling.
 2. Show the decoded message on the TFT (SPI2).
 3. Protect writes with the M24SR's I2C password.
+
+## License
+
+MIT, see [`LICENSE`](LICENSE). ST's factory image is not part of this repository.
